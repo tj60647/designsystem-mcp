@@ -15,6 +15,7 @@ It began on 18 April 2026 as a copy of [designsystem-mcp-demo](https://github.co
 3. **See components.** The Component Builder writes a component with the system's values and shows it as a preview under its chat message.
 4. **Connect an assistant.** The MCP server offers 28 tools that read tokens, components, themes, icons, contrast, accessibility, layout, the style guide, changes and deprecations.
 5. **Keep several systems.** Each person who signs in keeps their own design systems, stored in Postgres.
+6. **Serve one published design system.** Given the address of a design system's published files, the server gives that system to every assistant and keeps it up to date within a minute of each change. This is how A Rough Idea's design system is served. Answers that agents can trust come with it: tokens ranked by what a question means, component values checked, and planned components named as planned.
 
 ## The canvas, editing in conversation and the design guide are still to build
 
@@ -23,7 +24,7 @@ It began on 18 April 2026 as a copy of [designsystem-mcp-demo](https://github.co
 3. **The design guide for people.** The style guide is generated as data for agents to read. There is no guide page for people yet.
 4. **Sign-in in the pattern A Rough Idea's other sites use.** The code signs people in with Supabase. It is moving to WorkOS: the web app through A Rough Idea's shared access package, and assistants connecting to the MCP server through a WorkOS sign-in of their own, because the server reads and writes each person's design systems.
 5. **A home on the web.** Neither part has been deployed.
-6. **Serving one published design system.** The demo learned two things after the copy was taken, in October 2026: serving a design system straight from its published files (how it serves A Rough Idea's), and better answers for agents (token ranking, value checks, planned components). Both are still to bring over.
+6. **The tutorial.** `designsystem-mcp-demo` explains why a design system should be served to assistants through MCP, with a chat to try it. It is coming here as a public page, and the demo will then be archived.
 
 The plan, one step at a time, is in [NEXT.md](./NEXT.md).
 
@@ -341,6 +342,9 @@ SUPABASE_JWT_SECRET=your_supabase_jwt_secret_here
 OPENROUTER_API_KEY=your_openrouter_key_here
 OPENROUTER_MODEL=openai/gpt-oss-20b:nitro
 PORT=3000
+# Optional: serve one published design system (see below)
+# DESIGN_SYSTEM_DATA_URL=https://design-system.aroughidea.com/v2/mcp/
+# DESIGN_SYSTEM_DATA_TTL_SECONDS=60
 ```
 
 **packages/app/.env.local** (copy from `.env.example`):
@@ -442,6 +446,19 @@ vercel deploy
 
 Set the environment variables (`DATABASE_URL`, `SUPABASE_JWT_SECRET`, `OPENROUTER_API_KEY`) in the Vercel project settings.
 
+### Serving one design system from its own published files
+
+The MCP tools and the chat agent read one shared design system. By default it is the bundled sample in `packages/mcp/src/data/`. Set `DESIGN_SYSTEM_DATA_URL` to an address that serves the seven data files (`tokens.json`, `components.json`, `themes.json`, `icons.json`, `changelog.json`, `deprecations.json`, `style-guide.json`), and the server then:
+
+1. fetches all seven from `<url>/<type>.json`, and again once they are older than `DESIGN_SYSTEM_DATA_TTL_SECONDS` (default 60), so a change to the design system reaches assistants within a minute, with no change here;
+2. keeps the last good copy if a refresh fails, and answers 503 rather than serve the bundled sample if it has never fetched;
+3. refuses, with 403, any write to the shared system: `POST /api/data` and `/api/data/reset` without a signed-in person's design system, and `POST /api/generate-from-website`. A signed-in person's own design systems, in Postgres, stay writable;
+4. redirects `/` to `/health`, which reports where the data comes from and when it was fetched.
+
+A style guide may also carry `layoutGuidance` (used by `get_layout_guidance`) and `guidelines` (`accessibility`, `layout`, `content`, `motion` as Markdown, used by the `design-system://guidelines/*` resources); a spacing token's `$description` becomes its usage hint. Without them, the built-in sample guidance is used.
+
+A Rough Idea's design system publishes its files at `https://design-system.aroughidea.com/v2/mcp/`. Today the demo's Vercel project `aroughidea-design-system-mcp` serves it this way; that project is to move here (see [NEXT.md](./NEXT.md)).
+
 ### packages/app → Vercel
 
 ```bash
@@ -456,10 +473,13 @@ Set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVI
 ## Testing
 
 ```bash
-pnpm --filter @designsystem-mcp/mcp test:api
+cd packages/mcp
+VERCEL=1 npm run test:api   # smoke tests of the HTTP server
+npm run test:remote         # serving a design system from its published files
+npm run test:answers        # token ranking, value checks and planned components, against a snapshot of A Rough Idea's design system
 ```
 
-Smoke tests start the Express server in-process on a random port without requiring a real database or JWT secret (falls back to in-memory mode automatically).
+The smoke tests start the Express server in-process on a random port without requiring a real database or JWT secret (falls back to in-memory mode automatically). Set `VERCEL=1` for them: without it, importing the server also starts a second one on port 3000, which keeps the test run from ever exiting.
 
 ---
 

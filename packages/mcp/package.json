@@ -12,7 +12,9 @@
     "start": "node dist/index.js",
     "dev": "tsx watch src/index.ts",
     "typecheck": "tsc --noEmit",
-    "test:api": "node --import tsx/esm --test tests/api.test.ts"
+    "test:api": "node --import tsx/esm --test tests/api.test.ts",
+    "test:remote": "node --import tsx/esm --test tests/remote-data.test.ts",
+    "test:answers": "node --import tsx/esm --test tests/answers.test.ts"
   },
   "engines": {
     "node": ">=20.0.0"
