@@ -30,6 +30,7 @@ Apply each to `packages/mcp/src`, run both test files and `test:api`, and check 
 
 ## Blocked or waiting
 
+- Everything here is paused for TJ's reassessment (2026-12-18, after the rename): what Design System Studio, `designsystem-mcp-demo`, A Rough Idea's design system and the Agent Evaluation Suite are each for, whether each is useful, and how they relate. The plan above stands until he decides; start nothing from it before then.
 - Trying WorkOS sign-in for real waits on TJ's AuthKit application and key.
 
 ## Open questions
