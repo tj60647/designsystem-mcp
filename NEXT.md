@@ -1,6 +1,6 @@
 # Next
 
-Updated: 2026-12-18
+Updated: 2026-12-19
 
 ## Where it stands
 
@@ -15,13 +15,13 @@ TJ settled how the projects relate (2026-12-18), and the plan below follows from
 
 ## Next step
 
-TJ reviews and merges pull request #6, which brings over the demo's two October changes (`d77dc7a`, serving one design system from its published files, and `6de6976`, answers agents can trust). With it, Studio's server does everything the demo's does. Checked: type check clean; `test:remote` 5/5, `test:answers` 18/18, `VERCEL=1 test:api` 18/18; and run locally against A Rough Idea's published files, its answers match the live server's.
+Move sign-in from Supabase to WorkOS: the first item under "After that". Its code can be written and tested before TJ's key arrives, but it can be tried for real only once the key is in `.env.local`.
 
-Then move sign-in to WorkOS (the first item below). Its code can be written before TJ's key arrives, but it can only be tried once the key is in `.env.local`.
+Pull request #6, merged 2026-12-19, brought over the demo's two October changes: serving one design system from its published files, and answers agents can trust. Studio's server now does everything the demo's does.
 
 ## After that
 
-- Move sign-in from Supabase to WorkOS, following the pattern of A Rough Idea's other sites:
+- Move sign-in from Supabase to WorkOS, following the pattern of A Rough Idea's other sites (the next step above):
   - The web app: copy the shared access package (`tj60647/aroughidea-access`, `node sync.mjs <dir>`) in at level `members`, with its three routes, its copy test and `ALLOWED_EMAILS`; remove the Supabase packages and the `app/auth` pages.
   - The MCP endpoint: assistants sign in through the A Rough Idea MCP project in WorkOS, as The Reposar Method's server does (`TheReposarMethod/api/_mcp-signin.ts`, `api/oauth-protected-resource.ts`); adding a server to that project is in `~/.claude/notes/workos-mcp-projects.md`.
   - The `users` table's id holds WorkOS user ids (a new migration); tests, `.env.example` files and README follow.
