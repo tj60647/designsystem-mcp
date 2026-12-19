@@ -15,12 +15,9 @@ TJ settled how the projects relate (2026-12-18), and the plan below follows from
 
 ## Next step
 
-Bring over the two changes `designsystem-mcp-demo` made after the copy, so one server does everything the demo does, in a pull request. Both are on the demo's main branch:
+TJ reviews and merges pull request #6, which brings over the demo's two October changes (`d77dc7a`, serving one design system from its published files, and `6de6976`, answers agents can trust). With it, Studio's server does everything the demo's does. Checked: type check clean; `test:remote` 5/5, `test:answers` 18/18, `VERCEL=1 test:api` 18/18; and run locally against A Rough Idea's published files, its answers match the live server's.
 
-1. `d77dc7a` (2026-10-24), "Serve one design system from its own published files": `DESIGN_SYSTEM_DATA_URL`, the remote mode in `dataStore.ts`, its use in `index.ts` and `mcp-server.ts`, and `tests/remote-data.test.ts`. Here it must sit beside each person's own design systems in Postgres: a published system is one more source, read by everyone.
-2. `6de6976` (2026-10-26), "Answers agents can trust": `src/answers.ts`, the changes to `mcp-server.ts` and `toolRunner.ts`, `tests/answers.test.ts` and its three fixtures.
-
-Apply each to `packages/mcp/src`, run both test files and `test:api`, and check the README's tool list still holds.
+Then move sign-in to WorkOS (the first item below). Its code can be written before TJ's key arrives, but it can only be tried once the key is in `.env.local`.
 
 ## After that
 
@@ -39,6 +36,7 @@ Apply each to `packages/mcp/src`, run both test files and `test:api`, and check 
 ## Blocked or waiting
 
 - Trying WorkOS sign-in for real waits on TJ's AuthKit application and key.
+- `npm run test:api` never exits unless `VERCEL=1` is set: importing the server also listens on port 3000 (found 2026-12-18, already on `main`). Worth fixing when the server is folded into the web app.
 
 ## Open questions
 
