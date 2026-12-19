@@ -4,7 +4,7 @@ Updated: 2026-12-18
 
 ## Where it stands
 
-Design System Studio (renamed from `designsystem-mcp` on 2026-12-18) is a prototype for developing design systems, and their design guides, in conversation with an agent at a canvas, each person keeping their own, with an MCP server that serves them to any AI assistant. TJ restarted it on 2026-12-18 and chose it over `designsystem-mcp-demo`, which it began as a copy of and is now replacing. Today an agent can generate a whole system from a short conversation or a website, answer questions about it and render components; the canvas, editing the system in conversation, a design guide for people, WorkOS sign-in and deployment are still to build. Pull request #5 rewrites the README to say all this.
+Design System Studio (renamed from `designsystem-mcp` on 2026-12-18) is a prototype for developing design systems, and their design guides, in conversation with an agent at a canvas, each person keeping their own, with an MCP server that serves them to any AI assistant. TJ restarted it on 2026-12-18 and chose it over `designsystem-mcp-demo`, which it began as a copy of and is now replacing. Today an agent can generate a whole system from a short conversation or a website, answer questions about it and render components; the canvas, editing the system in conversation, a design guide for people, WorkOS sign-in and deployment are still to build. The README says all this (pull request #5, merged 2026-12-18).
 
 ## Next step
 
@@ -30,7 +30,6 @@ Apply each to `packages/mcp/src`, run both test files and `test:api`, and check 
 
 ## Blocked or waiting
 
-- Pull request #5 (README and this plan) waits on TJ's merge.
 - Trying WorkOS sign-in for real waits on TJ's AuthKit application and key.
 
 ## Open questions
