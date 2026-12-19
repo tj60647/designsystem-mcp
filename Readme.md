@@ -1,18 +1,44 @@
 # Design System MCP
 
-Make your design system **AI-native**. Design System MCP exposes your tokens, components, themes, and icons through a [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) server so that any AI assistant that speaks MCP — Claude Desktop, GitHub Copilot, Cursor, and others — can query, reason about, and generate code grounded in your actual design system data.
+**Develop a design system by talking it through with an agent, and let every AI assistant use it as it grows.**
+
+A design system is a team's shared set of design decisions: its colors, type, spacing and components, the rules for using them, and a guide that explains them. Most teams draw theirs in Figma, then document it, export it and hand it to developers by hand, and the AI assistants that now write much of their code see little of it. This project tries another way. You work at a canvas with an agent, describe what you are after, and the agent develops the design system and its design guide with you, in conversation. An MCP server (the [Model Context Protocol](https://modelcontextprotocol.io/), which lets assistants such as Claude, Copilot and Cursor call tools) serves what you have made, so any assistant can read the system and build with it.
+
+It is a prototype by Thomas J. McLeish, begun in April 2026, and it is only partly built: the two lists below say what works and what does not yet.
+
+Its sibling, [designsystem-mcp-demo](https://github.com/tj60647/designsystem-mcp-demo), is the tutorial and live demo of the MCP server alone, serving one design system at a time; it also serves A Rough Idea's own design system to assistants. This repository is the conversational version, where each person develops design systems of their own.
+
+## Today the agent can start a design system, answer questions about it and show its components
+
+1. **Start a design system in conversation.** The System Generator agent asks two to four questions about your brand, product, look, colors and type, then generates a whole system: tokens, components, themes, icons and a style guide. It can also start from an existing website's styles.
+2. **Ask about it.** The Reader and Style Guide agents answer from the system's own data, never from guesses.
+3. **See components.** The Component Builder writes a component with the system's values and shows it as a preview under its chat message.
+4. **Connect an assistant.** The MCP server offers 28 tools that read tokens, components, themes, icons, contrast, accessibility, layout, the style guide, changes and deprecations.
+5. **Keep several systems.** Each person who signs in keeps their own design systems, stored in Postgres.
+
+## The canvas, editing in conversation and the design guide are still to build
+
+1. **The canvas.** Previews appear inside chat messages, one at a time. There is no surface yet where the system and its guide are laid out and grow as you talk.
+2. **Changing the system in conversation.** Once the generator has made a system, the conversation can read it and render from it, but it cannot change a token, a component or a rule. Developing a system together needs an agent that edits as you talk.
+3. **The design guide for people.** The style guide is generated as data for agents to read. There is no guide page for people yet.
+4. **Sign-in in the pattern A Rough Idea's other sites use.** The code signs people in with Supabase. It is moving to WorkOS: the web app through A Rough Idea's shared access package, and assistants connecting to the MCP server through a WorkOS sign-in of their own, because the server reads and writes each person's design systems.
+5. **A home on the web.** Neither part has been deployed.
+
+The plan, one step at a time, is in [NEXT.md](./NEXT.md).
 
 ---
 
-## Goals
+## Two packages make it: a server for assistants and a web app for people
 
-| Goal | Description |
+The rest of this README describes the code as it stands, Supabase sign-in included.
+
+| Part | What it does |
 |---|---|
-| **MCP-first design system API** | Expose every design system artifact (tokens, components, themes, icons, style guide, changelog, deprecations) as MCP tools, resources, and prompts that AI agents can call directly. |
-| **Multi-tenant & persistent** | Each authenticated user gets their own isolated design system data stored in PostgreSQL. Data survives server restarts and scales to many users. |
-| **AI chat interface** | A web UI with five specialized AI agents (Orchestrator, Reader, Component Builder, System Generator, Style Guide) that demonstrate the MCP tools in a chat-driven workflow. |
-| **Standards-based auth** | Supabase Auth (GitHub OAuth, Google OAuth, email magic link) protecting the web app, with JWT-validated API middleware on the MCP server. |
-| **Independently deployable packages** | The MCP HTTP server and the Next.js web app are separate packages that can be deployed to different hosts (e.g. MCP server on Railway, web app on Vercel). |
+| **MCP-first design system API** | Exposes every design system artifact (tokens, components, themes, icons, style guide, changelog, deprecations) as MCP tools, resources, and prompts that AI agents can call directly. |
+| **One person's systems, kept** | Each signed-in person gets their own design system data stored in PostgreSQL. Data survives server restarts. |
+| **AI chat interface** | A web UI with five specialized AI agents (Orchestrator, Reader, Component Builder, System Generator, Style Guide) working through the MCP tools in a chat. |
+| **Sign-in** | Supabase Auth (GitHub OAuth, Google OAuth, email magic link) protecting the web app, with JWT-validated API middleware on the MCP server. Moving to WorkOS; see above. |
+| **Two deployable packages** | The MCP HTTP server and the Next.js web app are separate packages that can be deployed to different hosts. |
 
 ---
 
