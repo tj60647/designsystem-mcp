@@ -1,4 +1,4 @@
-# Design System MCP
+# Design System Studio
 
 **Develop a design system by talking it through with an agent, and let every AI assistant use it as it grows.**
 
@@ -6,7 +6,7 @@ A design system is a team's shared set of design decisions: its colors, type, sp
 
 It is a prototype by Thomas J. McLeish, begun in April 2026, and it is only partly built: the two lists below say what works and what does not yet.
 
-Its sibling, [designsystem-mcp-demo](https://github.com/tj60647/designsystem-mcp-demo), is the tutorial and live demo of the MCP server alone, serving one design system at a time; it also serves A Rough Idea's own design system to assistants. This repository is the conversational version, where each person develops design systems of their own.
+It began on 18 April 2026 as a copy of [designsystem-mcp-demo](https://github.com/tj60647/designsystem-mcp-demo), the tutorial and live demo of the MCP server, which holds one design system at a time. This repository adds what that one lacks: sign-in, and design systems of each person's own. It is replacing the demo. The demo still runs the server that gives assistants A Rough Idea's own design system; once this repository can do that too, that server moves here and the demo is archived. The repository was called `designsystem-mcp` until 18 December 2026.
 
 ## Today the agent can start a design system, answer questions about it and show its components
 
@@ -23,6 +23,7 @@ Its sibling, [designsystem-mcp-demo](https://github.com/tj60647/designsystem-mcp
 3. **The design guide for people.** The style guide is generated as data for agents to read. There is no guide page for people yet.
 4. **Sign-in in the pattern A Rough Idea's other sites use.** The code signs people in with Supabase. It is moving to WorkOS: the web app through A Rough Idea's shared access package, and assistants connecting to the MCP server through a WorkOS sign-in of their own, because the server reads and writes each person's design systems.
 5. **A home on the web.** Neither part has been deployed.
+6. **Serving one published design system.** The demo learned two things after the copy was taken, in October 2026: serving a design system straight from its published files (how it serves A Rough Idea's), and better answers for agents (token ranking, value checks, planned components). Both are still to bring over.
 
 The plan, one step at a time, is in [NEXT.md](./NEXT.md).
 
@@ -45,7 +46,7 @@ The rest of this README describes the code as it stands, Supabase sign-in includ
 ## Repository Structure
 
 ```
-designsystem-mcp/
+designsystem-studio/
 ├── packages/
 │   ├── mcp/          — Express HTTP server: MCP JSON-RPC endpoint + REST data APIs
 │   └── app/          — Next.js web app: demo UI, auth, API proxy routes
